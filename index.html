@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Profil - Al Adlhu Sodri Niwrad</title>
+
+  <!-- Google Fonts (fallback ke system font jika offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================
+       RESET & BASE
+    ============================================ */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent; /* hilangkan highlight biru di Android */
+    }
+
+    :root {
+      --bg:      #f5f3ee;
+      --dark:    #1a1a1a;
+      --accent:  #c8f04d;
+      --accent2: #7c6ef7;
+      --text:    #1a1a1a;
+      --muted:   #6b6b6b;
+      --card:    #ffffff;
+      --border:  #e0ddd6;
+      --font:    'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --radius:  20px;
+      --shadow:  0 4px 24px rgba(0,0,0,0.07);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%; /* cegah zoom teks otomatis di iOS/Android */
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-width: 320px; /* dukungan HP kecil */
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a { -webkit-touch-callout: none; } /* nonaktifkan popup tahan-tekan di iOS */
+
+    /* ============================================
+       NAVBAR
+    ============================================ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      background: rgba(245, 243, 238, 0.92);
+      -webkit-backdrop-filter: blur(14px); /* Safari/iOS */
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+      color: var(--dark);
+    }
+
+    /* Desktop nav links */
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+      padding: 8px 0; /* area tap lebih besar */
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus { color: var(--text); outline: none; }
+
+    .nav-cta {
+      background: var(--dark) !important;
+      color: #fff !important;
+      padding: 10px 20px !important;
+      border-radius: 100px;
+    }
+
+    /* Hamburger button (mobile) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 10px;
+      transition: background 0.2s;
+    }
+
+    .hamburger:active { background: var(--border); }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--dark);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+      transform-origin: center;
+    }
+
+    /* Animasi hamburger → X */
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 65px; left: 0; right: 0;
+      z-index: 998;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px 24px;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 500;
+      padding: 14px 16px;
+      border-radius: 12px;
+      transition: background 0.2s;
+    }
+
+    .mobile-menu a:active,
+    .mobile-menu a:hover { background: var(--border); }
+
+    .mobile-menu .m-cta {
+      background: var(--dark);
+      color: #fff;
+      text-align: center;
+      margin-top: 8px;
+      border-radius: 100px;
+    }
+
+    .mobile-menu .m-cta:active,
+    .mobile-menu .m-cta:hover { background: #333; }
+
+    /* ============================================
+       HERO
+    ============================================ */
+    .hero {
+      min-height: 100dvh; /* dvh lebih akurat di mobile (Android Chrome) */
+      padding: 100px 24px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--dark);
+      padding: 7px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: var(--dark);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: clamp(36px, 4.5vw, 64px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+
+    h1 em {
+      color: var(--muted);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .hero-desc {
+      font-size: clamp(14px, 1.6vw, 16px);
+      color: var(--muted);
+      max-width: 420px;
+      margin-bottom: 36px;
+      line-height: 1.75;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--dark);
+      color: #fff;
+      padding: 14px 26px;
+      border-radius: 100px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      min-height: 48px; /* ukuran tap minimum Android */
+      transition: background 0.2s, transform 0.15s;
+      -webkit-user-select: none;
+    }
+
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      color: var(--text);
+      padding: 14px 26px;
+      border-radius: 100px;
+      border: 1.5px solid var(--border);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      min-height: 48px;
+      transition: border-color 0.2s, transform 0.15s;
+      -webkit-user-select: none;
+    }
+
+    .btn-secondary:active { transform: scale(0.97); }
+
+    /* Foto hero */
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .photo-wrapper {
+      position: relative;
+      width: min(340px, 90vw);
+      aspect-ratio: 3/4;
+    }
+
+    .photo-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--accent2);
+      border-radius: 50% 50% 40% 40%;
+      opacity: 0.12;
+    }
+
+    .photo-frame {
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 85%;
+      height: 95%;
+      border-radius: 50% 50% 40% 40%;
+      overflow: hidden;
+      border: 3px solid var(--border);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .badge {
+      position: absolute;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      white-space: nowrap;
+    }
+
+    .badge-1 { top: 8%; left: -5%; }
+    .badge-2 { top: 28%; right: -8%; background: var(--accent); border-color: var(--accent); }
+    .badge-3 { bottom: 14%; left: -8%; }
+
+    /* ============================================
+       MARQUEE
+    ============================================ */
+    .marquee-section {
+      padding: 22px 0;
+      background: var(--dark);
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 36px;
+      width: max-content;
+      animation: marquee 20s linear infinite;
+      will-change: transform; /* GPU acceleration */
+    }
+
+    /* Pause saat prefer-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #f5f3ee;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0.75;
+      white-space: nowrap;
+    }
+
+    .marquee-dot {
+      width: 5px; height: 5px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ============================================
+       SECTION BASE
+    ============================================ */
+    .section-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 18px; height: 2px;
+      background: var(--muted);
+    }
+
+    h2 {
+      font-size: clamp(26px, 3vw, 40px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    /* ============================================
+       ABOUT
+    ============================================ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+      margin-top: 40px;
+    }
+
+    .about-text {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+    }
+
+    .stat-number {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    /* ============================================
+       SKILLS
+    ============================================ */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .skill-icon { font-size: 26px; margin-bottom: 12px; }
+
+    .skill-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .skill-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* ============================================
+       HOBI
+    ============================================ */
+    .hobi-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 32px;
+    }
+
+    .hobi-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 48px;
+      transition: background 0.2s, transform 0.15s;
+      cursor: default;
+      -webkit-user-select: none;
+    }
+
+    .hobi-list li:active,
+    .hobi-list li:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ============================================
+       CONTACT
+    ============================================ */
+    .contact-wrap {
+      max-width: 1200px;
+      margin: 0 auto 80px;
+      padding: 0 24px;
+    }
+
+    .contact-inner {
+      background: var(--dark);
+      border-radius: 28px;
+      padding: 64px 40px;
+      text-align: center;
+    }
+
+    .contact-inner h2 { color: #fff; }
+
+    .contact-inner p {
+      color: rgba(255,255,255,0.5);
+      font-size: 15px;
+      margin: 14px 0 36px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 100px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      min-height: 48px;
+      transition: transform 0.15s, opacity 0.2s;
+      -webkit-user-select: none;
+    }
+
+    .social-link:active { transform: scale(0.96); }
+    .social-link:hover  { opacity: 0.88; }
+
+    .social-link.linkedin   { background: #0a66c2; color: #fff; }
+    .social-link.instagram  { background: #e1306c; color: #fff; }
+    .social-link.email      { background: var(--accent); color: var(--dark); }
+
+    /* ============================================
+       FOOTER
+    ============================================ */
+    footer {
+      text-align: center;
+      padding: 28px 24px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ============================================
+       RESPONSIVE — TABLET (max 900px)
+    ============================================ */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 90px 24px 48px;
+        min-height: auto;
+        gap: 40px;
+      }
+
+      /* Foto tampil di atas teks di tablet */
+      .hero-right { order: -1; }
+
+      .photo-wrapper {
+        width: min(260px, 70vw);
+      }
+
+      .badge-1 { font-size: 11px; padding: 7px 12px; }
+      .badge-2 { font-size: 11px; padding: 7px 12px; }
+      .badge-3 { font-size: 11px; padding: 7px 12px; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ============================================
+       RESPONSIVE — MOBILE (max 600px)
+    ============================================ */
+    @media (max-width: 600px) {
+      /* Navbar */
+      .nav-links    { display: none; } /* sembunyikan link desktop */
+      .hamburger    { display: flex; } /* tampilkan hamburger */
+
+      /* Hero */
+      .hero { padding: 80px 20px 40px; gap: 32px; }
+
+      h1 {
+        font-size: clamp(32px, 8vw, 42px);
+        letter-spacing: -1px;
+      }
+
+      .hero-desc { font-size: 14px; margin-bottom: 28px; }
+
+      .hero-btns { gap: 10px; }
+
+      .btn-primary,
+      .btn-secondary {
+        padding: 12px 22px;
+        font-size: 14px;
+        flex: 1;            /* tombol memenuhi lebar */
+        justify-content: center;
+      }
+
+      /* Foto */
+      .photo-wrapper { width: min(200px, 60vw); }
+      .badge { display: none; } /* sembunyikan badge di layar kecil agar tidak tumpang tindih */
+
+      /* Sections */
+      .section-wrap { padding: 56px 20px; }
+
+      h2 { font-size: clamp(24px, 6vw, 30px); }
+
+      /* Stats */
+      .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .stat-card { padding: 18px 14px; }
+      .stat-number { font-size: 28px; }
+
+      /* Skills */
+      .skills-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .skill-card  { padding: 18px 14px; }
+      .skill-icon  { font-size: 22px; }
+      .skill-name  { font-size: 14px; }
+      .skill-desc  { font-size: 12px; }
+
+      /* Hobi */
+      .hobi-list li { font-size: 13px; padding: 10px 18px; }
+
+      /* Contact */
+      .contact-wrap   { padding: 0 20px; margin-bottom: 56px; }
+      .contact-inner  { padding: 40px 20px; border-radius: 20px; }
+
+      .social-links { flex-direction: column; align-items: stretch; }
+      .social-link  { justify-content: center; }
+    }
+
+    /* ============================================
+       RESPONSIVE — SANGAT KECIL (max 360px)
+       Contoh: HP budget Android layar 5 inci
+    ============================================ */
+    @media (max-width: 360px) {
+      h1 { font-size: 28px; }
+      .hero-tag { font-size: 11px; padding: 6px 12px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <a class="nav-logo" href="#">AL.</a>
+
+    <!-- Desktop links -->
+    <ul class="nav-links">
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#skills">Keterampilan</a></li>
+      <li><a href="#hobi">Hobi</a></li>
+      <li><a href="#contact" class="nav-cta">Hubungi Saya →</a></li>
+    </ul>
+
+    <!-- Hamburger (mobile) -->
+    <button class="hamburger" id="hamburger" aria-label="Buka menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu drawer -->
+  <div class="mobile-menu" id="mobileMenu" role="navigation">
+    <a href="#tentang"  onclick="closeMenu()">Tentang</a>
+    <a href="#skills"   onclick="closeMenu()">Keterampilan</a>
+    <a href="#hobi"     onclick="closeMenu()">Hobi</a>
+    <a href="#contact"  onclick="closeMenu()" class="m-cta">Hubungi Saya →</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Mahasiswa Teknik Informatika</div>
+
+      <h1>
+        Desain &amp;<br>
+        <em>Teknologi</em><br>
+        adalah passion-ku.
+      </h1>
+
+      <p class="hero-desc">
+        Halo! Saya Al Adlhu Sodri Niwrad, mahasiswa semester 4
+        Teknik Informatika di Universitas Maritim Raja Ali Haji.
+        Tertarik pada dunia desain digital dan pengembangan web.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#contact"  class="btn-primary">Hubungi Saya →</a>
+        <a href="#tentang"  class="btn-secondary">Tentang Saya</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="photo-wrapper">
+        <div class="photo-bg"></div>
+
+        <!-- ⚠️ Ganti src dengan direct link foto kamu dari imgbb -->
+        <div class="photo-frame">
+          <img
+            src="https://i.ibb.co.com/bjJpDmvy/adlhu.jpg"
+            alt="Foto profil Al Adlhu Sodri Niwrad, mahasiswa Teknik Informatika UMRAH"
+            loading="eager"
+          >
+        </div>
+
+        <div class="badge badge-1">🎨 UI/UX Enthusiast</div>
+        <div class="badge badge-2">✦ Semester 4</div>
+        <div class="badge badge-3">💻 Web Developer</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE ===== -->
+  <div class="marquee-section" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item"><span class="marquee-dot"></span>HTML5</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Figma</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Canva</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Adobe Suite</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>CorelDRAW</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Microsoft Office</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Desain Grafis</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>UI/UX Design</span>
+      <!-- duplikat untuk loop mulus -->
+      <span class="marquee-item"><span class="marquee-dot"></span>HTML5</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Figma</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Canva</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Adobe Suite</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>CorelDRAW</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Microsoft Office</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Desain Grafis</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>UI/UX Design</span>
+    </div>
+  </div>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="tentang">
+    <div class="section-wrap">
+      <span class="section-label">Tentang Saya</span>
+      <h2>Saya suka membuat desain<br>yang simpel dan elegan.</h2>
+
+      <div class="about-grid">
+        <p class="about-text">
+          Sebagai mahasiswa Teknik Informatika, saya percaya bahwa teknologi dan
+          desain berjalan berdampingan. Saya sedang mengembangkan kemampuan di
+          bidang perancangan antarmuka dan pengembangan web untuk menciptakan
+          pengalaman digital yang bermakna bagi banyak orang.
+        </p>
+
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-number">4</div>
+            <div class="stat-label">Semester ditempuh</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">3+</div>
+            <div class="stat-label">Tools desain dikuasai</div>
+          </div>
+          <div class="stat-card" style="background:var(--accent); border-color:var(--accent);">
+            <div class="stat-number">∞</div>
+            <div class="stat-label">Semangat belajar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">1</div>
+            <div class="stat-label">Universitas kebanggaan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KETERAMPILAN ===== -->
+  <section id="skills">
+    <div class="section-wrap" style="padding-top:0;">
+      <span class="section-label">Keterampilan</span>
+      <h2>Yang sedang saya kuasai.</h2>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">🌐</div>
+          <div class="skill-name">HTML5</div>
+          <div class="skill-desc">Membangun struktur halaman web yang valid dan semantik.</div>
+          <span class="skill-tag">Sedang Belajar</span>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🎨</div>
+          <div class="skill-name">Figma</div>
+          <div class="skill-desc">Merancang wireframe dan prototipe UI/UX secara kolaboratif.</div>
+          <span class="skill-tag">Intermediate</span>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">✏️</div>
+          <div class="skill-name">Canva</div>
+          <div class="skill-desc">Membuat konten visual dan materi presentasi yang menarik.</div>
+          <span class="skill-tag">Mahir</span>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🖌️</div>
+          <div class="skill-name">CorelDRAW</div>
+          <div class="skill-desc">Desain grafis vektor untuk berbagai kebutuhan kreatif.</div>
+          <span class="skill-tag">Intermediate</span>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">📄</div>
+          <div class="skill-name">Microsoft Office</div>
+          <div class="skill-desc">Word, Excel, dan PowerPoint untuk produktivitas akademik.</div>
+          <span class="skill-tag">Mahir</span>
+        </div>
+        <div class="skill-card" style="background:var(--dark); border-color:var(--dark);">
+          <div class="skill-icon">🚀</div>
+          <div class="skill-name" style="color:#fff;">Adobe Suite</div>
+          <div class="skill-desc" style="color:rgba(255,255,255,0.45);">Photoshop &amp; Illustrator untuk kebutuhan desain profesional.</div>
+          <span class="skill-tag" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.12);color:rgba(255,255,255,0.5);">Intermediate</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOBI ===== -->
+  <section id="hobi">
+    <div class="section-wrap" style="padding-top:0;">
+      <span class="section-label">Hobi &amp; Minat</span>
+      <h2>Di luar kuliah, saya suka...</h2>
+
+      <ul class="hobi-list">
+        <li>💻 Desain digital</li>
+        <li>📚 Belajar hal baru</li>
+        <li>🎮 PUBG Mobile</li>
+        <li>🎵 Mendengarkan musik</li>
+        <li>📷 Fotografi</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <div class="contact-wrap" id="contact">
+    <div class="contact-inner">
+      <span class="section-label" style="color:rgba(255,255,255,0.35);">Kontak</span>
+      <h2>Mari terhubung!</h2>
+      <p>Jangan ragu untuk menghubungi saya melalui platform berikut.</p>
+
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/aladlhuu" target="_blank" rel="noopener noreferrer" class="social-link linkedin">
+          💼 LinkedIn
+        </a>
+        <a href="https://www.instagram.com/aladlhuu" target="_blank" rel="noopener noreferrer" class="social-link instagram">
+          📸 Instagram
+        </a>
+        <a href="mailto:asodriniwrad@gmail.com" class="social-link email">
+          ✉️ Email Saya
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>&copy; 2026 Al Adlhu Sodri Niwrad &mdash; Teknik Informatika, UMRAH</p>
+  </footer>
+
+  <!-- ===== JAVASCRIPT: Hamburger menu ===== -->
+  <script>
+    var btn   = document.getElementById('hamburger');
+    var menu  = document.getElementById('mobileMenu');
+
+    /* Toggle buka/tutup menu */
+    btn.addEventListener('click', function () {
+      var isOpen = menu.classList.toggle('open');
+      btn.classList.toggle('open', isOpen);
+      btn.setAttribute('aria-expanded', isOpen);
+    });
+
+    /* Tutup menu dari dalam (dipanggil tiap link di-klik) */
+    function closeMenu() {
+      menu.classList.remove('open');
+      btn.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    /* Tutup menu saat klik di luar area navbar/menu */
+    document.addEventListener('click', function (e) {
+      if (!btn.contains(e.target) && !menu.contains(e.target)) {
+        closeMenu();
+      }
+    });
+  </script>
+
+</body>
+</html>
